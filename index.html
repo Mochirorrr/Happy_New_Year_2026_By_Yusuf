@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter New Year</title>
+    
+    <!-- 1. PRELOAD AUDIO: Memastikan file lagu siap diputar -->
+    <link rel="preload" href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" as="audio">
+    
+    <!-- Font: Playfair Display & Syncopate -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           ADVANCED CINEMATIC THEME
+           ========================================= */
+        :root {
+            --bg-color: #050505;
+            --text-main: #e0e0e0;
+            --text-accent: #8a8a8a;
+            --gold: #D4AF37;
+            --gold-glow: rgba(212, 175, 55, 0.6);
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: auto;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* =========================================
+           SCROLL PROGRESS BAR
+           ========================================= */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gold);
+            width: 0%;
+            box-shadow: 0 0 10px var(--gold);
+            transition: width 0.1s;
+        }
+
+        /* =========================================
+           RESPONSIVE GEOMETRIC FRAME
+           ========================================= */
+        .frame-corner {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0.5;
+            transition: none;
+        }
+
+        @media(min-width: 768px) {
+            .frame-corner { width: 200px; height: 200px; opacity: 0.5; }
+        }
+
+        .frame-corner::before, .frame-corner::after {
+            content: '';
+            position: absolute;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold-glow);
+        }
+
+        .frame-tl { top: 15px; left: 15px; }
+        .frame-tl::before { top: 0; left: 0; width: 100%; height: 1px; }
+        .frame-tl::after { top: 0; left: 0; width: 1px; height: 100%; }
+        
+        .frame-tr { top: 15px; right: 15px; }
+        .frame-tr::before { top: 0; right: 0; width: 100%; height: 1px; }
+        .frame-tr::after { top: 0; right: 0; width: 1px; height: 100%; }
+
+        .frame-bl { bottom: 15px; left: 15px; }
+        .frame-bl::before { bottom: 0; left: 0; width: 100%; height: 1px; }
+        .frame-bl::after { bottom: 0; left: 0; width: 1px; height: 100%; }
+
+        .frame-br { bottom: 15px; right: 15px; }
+        .frame-br::before { bottom: 0; right: 0; width: 100%; height: 1px; }
+        .frame-br::after { bottom: 0; right: 0; width: 1px; height: 100%; }
+
+        /* =========================================
+           HERO & STARS
+           ========================================= */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            filter: grayscale(100%) contrast(120%);
+            transition: all 3s ease;
+            z-index: 0;
+        }
+
+        .hero:hover .hero-img {
+            opacity: 0.7;
+            filter: grayscale(20%) contrast(110%);
+            transform: scale(1.05);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 90%;
+            padding: 0 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1.5s ease forwards 0.8s;
+        }
+
+        .title-glitch {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            color: #fff;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 0 30px rgba(0,0,0,0.8);
+            transition: all 0.3s;
+        }
+
+        .title-glitch:hover {
+            text-shadow: 0 0 20px var(--gold-glow);
+            transform: scale(1.02);
+        }
+
+        .year-big {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(4rem, 20vw, 12rem);
+            color: rgba(255,255,255,0.02);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            white-space: nowrap;
+            pointer-events: none;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: clamp(0.7rem, 1vw, 0.9rem);
+            font-family: 'Syncopate', sans-serif;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        /* =========================================
+           CONTENT LAYOUT
+           ========================================= */
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        @media(min-width: 768px) {
+            .content { padding: 100px 20px; }
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            margin: 0 auto;
+        }
+
+        .letter-block {
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            text-align: justify;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            line-height: 1.9;
+            margin-bottom: 60px;
+        }
+        
+        .letter-block::before {
+            content: '“';
+            font-size: 5rem;
+            color: rgba(255,255,255,0.05);
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .letter-block p {
+            margin-bottom: 20px;
+            text-indent: 20px;
+        }
+
+        .letter-block .salutation {
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 0 0 5px var(--gold-glow);
+            text-indent: 0;
+            margin-bottom: 15px;
+        }
+
+        .letter-block .closing {
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+            color: var(--gold);
+            text-indent: 0;
+        }
+
+        /* =========================================
+           GALLERY
+           ========================================= */
+        .gallery-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .gallery-wrapper-relative {
+            position: relative;
+            padding: 0 10px;
+        }
+
+        @media(min-width: 769px) {
+            .gallery-wrapper-relative { padding: 0 60px; }
+        }
+
+        .cinematic-gallery {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px 5px;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .cinematic-gallery::-webkit-scrollbar { display: none; }
+
+        .cinematic-item {
+            flex: 0 0 85vw;
+            height: 50vh;
+            scroll-snap-align: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        @media(min-width: 768px) {
+            .cinematic-item { flex: 0 0 450px; height: 600px; }
+        }
+
+        .cinematic-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .cinematic-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .cinematic-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .item-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 30px 20px 20px;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .cinematic-item:hover .item-caption {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-arrow:hover {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        .arrow-prev { left: 0; }
+        .arrow-next { right: 0; }
+
+        @media(max-width: 768px) {
+            .nav-arrow { display: none !important; }
+        }
+
+        .mobile-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            width: 20px;
+            border-radius: 10px;
+        }
+
+        .swipe-hint {
+            text-align: center;
+            color: var(--gold);
+            font-size: 0.8rem;
+            margin-top: 10px;
+            opacity: 0.7;
+            animation: fadeInOut 3s infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.3; transform: translateX(-5px); }
+            50% { opacity: 0.8; transform: translateX(5px); }
+        }
+
+        /* =========================================
+           VOICE COMMAND
+           ========================================= */
+        .voice-section {
+            margin-top: 80px;
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .mic-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            animation: pulse-ring 2s infinite;
+        }
+
+        .mic-btn:hover {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .mic-btn.listening {
+            background: #ff4757;
+            border-color: #ff4757;
+            color: white;
+            animation: pulse-red 1.5s infinite;
+        }
+
+        #voice-output {
+            min-height: 50px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-top: 20px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        .footer-action {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .minimal-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 15px 40px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .minimal-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: #fff;
+            z-index: -1;
+            transition: left 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .minimal-btn:hover {
+            color: #000;
+            border-color: #fff;
+        }
+
+        .minimal-btn:hover::before {
+            left: 0;
+        }
+
+        /* =========================================
+           MUSIC PLAYER FLOATING BUTTON
+           ========================================= */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            z-index: 9999;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* Icon berputar jika musik playing */
+        .music-control.playing {
+            animation: spin 4s linear infinite;
+            border-color: #ff4757;
+            color: #ff4757;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 71, 87, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(10,10,10,0.95);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 15px 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 10000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            border-radius: 4px;
+            width: 90%;
+            max-width: 400px;
+        }
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- GEOMETRIC FRAME DECORATIONS -->
+    <div class="frame-corner frame-tl"></div>
+    <div class="frame-corner frame-tr"></div>
+    <div class="frame-corner frame-bl"></div>
+    <div class="frame-corner frame-br"></div>
+
+    <!-- STARFIELD CANVAS -->
+    <canvas id="starfield"></canvas>
+
+    <!-- BACKGROUND MUSIC (PLAY ON SCROLL) -->
+    <audio id="bgMusic" loop>
+        <!-- Gunakan link yang sama atau ganti dengan file lokal jika ada -->
+        <source src="music.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung audio.
+    </audio>
+
+    <!-- MUSIC CONTROL BUTTON -->
+    <div class="music-control" id="musicBtn" onclick="toggleMusic()" title="Play Music">
+        <i class="fas fa-play"></i>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <img src="https://picsum.photos/seed/cinematic/1920/1080" class="hero-img" alt="Hero Background">
+        <div class="year-big">2026</div>
+        <div class="hero-content">
+            <span class="subtitle">The Next Chapter</span>
+            <h1 class="title-glitch">Selamat Tahun Baru</h1>
+            <p>Ada lagu, gedein suaranya!</p>
+            <p>Kalo belum ada suara, pencet tombol pojok kanan bawah...</p>
+            <p> (for best experience 🎧)</p>
+        </div>
+    </header>
+
+    <!-- CONTENT SECTION -->
+    <main class="content">
+        
+        <!-- THE STORY -->
+        <section class="section-header reveal">
+            <h2>Salam Hormat</h2>
+            <p>Untuk Oom & Tante.</p>
+            <div class="line"></div>
+        </section>
+
+        <!-- SURAT 1: OOM -->
+        <div class="letter-block reveal">
+            <p class="salutation">Oom Yang Yusuf Hormati,</p>
+            <p>
+                Di Penghujung Tahun Ini, Yusuf Ingin Menyampaikan Salam Kenal Dengan Penuh Hormat, Karena Hingga Saat Ini Yusuf Dan Oom Belum Pernah Dipertemukan Secara Langsung. Meski Belum Pernah Bertemu, Yusuf Sangat Menghormati Oom Dan Menyimpan Harapan Besar Suatu Hari Nanti Dapat Bertemu Dalam Keadaan Yang Baik Dan Penuh Keakraban.
+            </p>
+            <p>
+                Tahun Yang Telah Berlalu Tentunya Menjadi Tahun Yang Penuh Perjalanan, Perjuangan, Dan Cerita Berharga. Yusuf Yakin, Di Balik Semua Itu Ada Banyak Pengorbanan, Keteguhan, Dan Doa Yang Tidak Pernah Putus Untuk Keluarga. Hal Itu Sangat Yusuf Hargai Dan Hormati Sepenuh Hati.
+            </p>
+            <p>
+                Memasuki Tahun Yang Baru Ini, Yusuf Dengan Tulus Mendoakan Semoga Oom Selalu Diberi Kesehatan, Kekuatan, Dan Ketenangan Dalam Menjalani Setiap Hari. Semoga Setiap Langkah Oom Selalu Dilancarkan, Rezeki Dipermudah, Dan Hati Selalu Dilingkupi Rasa Damai Dan Syukur.
+            </p>
+            <p>
+                Yusuf Juga Ingin Mengucapkan Terima Kasih Atas Kasih Sayang, Perhatian, Dan Nilai-Nilai Kehidupan Yang Oom Tanamkan Dalam Keluarga. Meski Yusuf Belum Pernah Bertemu Langsung, Yusuf Dapat Merasakan Besarnya Peran Dan Ketulusan Oom Dari Cerita Dan Sikap Yang Yusuf Lihat Selama Ini.
+            </p>
+            <p>
+                Selamat Tahun Baru, Oom.
+            </p>
+            <p>
+                Semoga Tahun Ini Menjadi Tahun Yang Membawa Kedamaian, Kesehatan, Dan Kebahagiaan Yang Berlimpah Untuk Oom Dan Keluarga.
+                Yusuf Berharap Di Tahun Ini Diberi Kesempatan Untuk Bertemu Dan Bersilaturahmi Secara Langsung.
+            </p>
+            <p class="closing">
+                Hormat Yusuf.
+            </p>
+        </div>
+
+        <!-- SECTION DIVIDER -->
+        <div style="text-align: center; margin: 40px 0; opacity: 0.5; color: var(--gold);">
+            <i class="fas fa-star"></i>
+        </div>
+
+        <!-- SURAT 2: TANTE -->
+        <div class="letter-block reveal">
+            <p class="salutation">Tante Yang Yusuf Hormati,</p>
+            <p>
+                Di Pergantian Tahun Ini, Yusuf Ingin Menyampaikan Salam Kenal Dengan Hati Yang Penuh Hormat Dan Ketulusan, Karena Hingga Saat Ini Yusuf Dan Tante Belum Pernah Bertemu Secara Langsung. Meski Demikian, Yusuf Sangat Menghormati Tante Dan Menyimpan Harapan Besar Untuk Dapat Bertemu Dan Berkenalan Dengan Lebih Dekat Di Waktu Yang Akan Datang.
+            </p>
+            <p>
+                Tahun Yang Telah Berlalu Tentunya Menyimpan Banyak Cerita, Baik Tentang Kebahagiaan Maupun Tentang Keikhlasan Dalam Menghadapi Berbagai Tantangan. Yusuf Sangat Menghargai Setiap Peran, Kasih Sayang, Dan Perhatian Yang Tante Berikan Kepada Keluarga, Karena Dari Situlah Kehangatan Dan Kekuatan Sebuah Rumah Terjaga.
+            </p>
+            <p>
+                Di Tahun Yang Baru Ini, Yusuf Dengan Penuh Doa Berharap Semoga Tante Selalu Diberi Kesehatan, Ketenangan Hati, Dan Kebahagiaan Dalam Menjalani Setiap Hari. Semoga Setiap Doa Dan Harapan Tante Perlahan Dikabulkan, Dan Setiap Langkah Selalu Diberkahi Dengan Kebaikan.
+            </p>
+            <p>
+                Yusuf Ingin Mengucapkan Terima Kasih Atas Ketulusan, Kebaikan, Dan Sikap Hangat Yang Selama Ini Yusuf Rasakan, Meski Hanya Melalui Cerita Dan Perhatian Dari Jauh. Hal Itu Sangat Berarti Dan Menjadi Sesuatu Yang Yusuf Hargai Dengan Sepenuh Hati.
+            </p>
+            <p>
+                Selamat Tahun Baru, Tante.
+            </p>
+            <p>
+                Semoga Tahun Ini Menjadi Awal Dari Hari-Hari Yang Lebih Tenang, Lebih Hangat, Dan Lebih Membahagiakan Untuk Tante Dan Keluarga.
+                Yusuf Berharap Tahun Ini Juga Menjadi Awal Dari Silaturahmi Yang Baik Antara Kita.
+            </p>
+            <p class="closing">
+                Hormat Yusuf.
+            </p>
+        </div>
+
+        <br><br><br>
+        
+        <!-- THE STORY (YUSUF & CALLYSTA) -->
+        <section class="section-header reveal">
+            <p>(Untuk om & tante opsional kalau mau dibaca)</p>
+            <h2>Dear Callysta</h2>
+            <p>Scrollnya pelan-pelan aja ya, pahamin dan nikmatin kata-katanya!</p>
+            <div class="line"></div>
+        </section>
+
+        <div class="letter-block reveal">
+            <p class="salutation">Callysta,</p>
+            <p>
+                Kakak mau bilang dulu satu hal di detik terakhir tahun ini. Kakak bersyukur banget.
+            </p>
+            <p>
+                Bersyukur karena semesta kayaknya pernah baik sekali, nemuin kakak sama <span class="salutation">Callysta</span>. Nama <span class="salutation">Callysta</span> aja udah bikin dada kakak hangat terus. Suara <span class="salutation">Callysta</span> bisa nenangin pikiran kakak yang lagi kacau. Dan senyum <span class="salutation">Callysta</span>, itu sering jadi alasan kenapa hari kakak nggak terasa sepi atau mati gitu.
+            </p>
+            <p>
+                Tahun ini nggak selalu enak ya. Ada hari yang bikin lelah banget, hari yang air matanya keluar sendiri, hari di mana dunia rasanya berat di pundak. Tapi di tengah itu semua, <span class="salutation">Callysta</span> tetap ada di sisi kakak. Kehadiran <span class="salutation">Callysta</span> itu, ya pokoknya lebih dari cukup buat kakak bertahan. Mungkin itu yang bikin beda.
+            </p>
+            <p>
+                Terima kasih ya, <span class="salutation">Callysta</span>. Terima kasih karena <span class="salutation">Callysta</span> pilih bertahan meski kakak kadang keras kepala. <span class="salutation">Callysta</span> sabar banget saat kakak lagi capek, marah, atau malah diam aja nggak ngomong apa-apa. Dan terima kasih karena <span class="salutation">Callysta</span> sayang kakak dengan cara yang tulus, penuh perasaan gitu. Kakak nggak nyangka bisa dapat yang kayak gini.
+            </p>
+            <p>
+                Tahun baru ini bukan cuma soal angka yang ganti doang buat kakak. Ini lebih ke harapan yang kayak di-update lagi, mimpi yang kakak susun ulang dari awal. Doa-doanya kakak juga kakak panjatkan lagi, dan nama <span class="salutation">Callysta</span> selalu kakak sebut pelan-pelan di situ. Kayaknya itu yang bikin semuanya terasa baru.
+            </p>
+            <p>
+                Kakak harap di tahun baru ini, langkah <span class="salutation">Callysta</span> selalu ringan, nggak ada beban berat. Hati <span class="salutation">Callysta</span> dijaga baik-baik. Doa <span class="salutation">Callysta</span> sampai ke yang Maha Kuasa. Dan mimpi <span class="salutation">Callysta</span>, pelan-pelan jadi nyata aja. Itu doa kakak buat <span class="salutation">Callysta</span>.
+            </p>
+            <p>
+                Kalau suatu hari <span class="salutation">Callysta</span> lelah, ingat ya bahwa <span class="salutation">Callysta</span> nggak sendirian. Kakak di sini, siap dengerin cerita <span class="salutation">Callysta</span>, meski ceritanya berantakan atau nggak jelas. Kakak nggak janji sempurna, tapi kakak janji pilih <span class="salutation">Callysta</span> terus, bahkan di hari-hari yang sulit itu.
+            </p>
+            <p>
+                Kita belajar bareng yuk, tumbuh bareng. Jatuh lalu bangkit lagi bareng. Bukan karena semuanya mudah, tapi karena kita saling pilih. Di tahun baru, kakak pengen lebih banyak tawa sama <span class="salutation">Callysta</span>, lebih banyak cerita yang kita bagi, mimpi-mimpi yang kita obrolin sampai larut malam. Itu terasa menyenangkan.
+            </p>
+            <p>
+                Kalau dunia nanti terlalu bising, biar kakak jadi tempat pulang buat <span class="salutation">Callysta</span>. Kalau <span class="salutation">Callysta</span> lagi lelah, biar kakak jadi bahu buat sandaran. Sayang <span class="salutation">Callysta</span> bukan hal berat kok, justru itu pilihan paling tulus yang pernah kakak buat sepenuh hati.
+            </p>
+            <p>
+                Selamat Tahun Baru, cintaku. Semoga bahagia <span class="salutation">Callysta</span> tambah banyak, luka-luka berkurang, senyum <span class="salutation">Callysta</span> semakin sering muncul. Dan semoga kakak masih dikasih kesempatan buat sayang <span class="salutation">Callysta</span>, hari ini, besok, terus-terusan.
+            </p>
+            <p style="text-align: right; margin-top: 30px; font-style: italic; color: var(--gold);">
+                Dengan cinta yang nggak setengah-setengah,<br>
+                Dari Kakak yang selalu pilih <span class="salutation">Callysta</span>.
+            </p>
+        </div>
+
+        <br><br><br>
+
+        <!-- CINEMATIC GALLERY -->
+        <section class="section-header reveal" style="margin-top: 80px;">
+            <h2>Reel Kenangan</h2>
+            <p>Yusuf & Callysta</p>
+            <div class="line"></div>
+        </section>
+
+        <div class="gallery-container reveal">
+            <div class="gallery-wrapper-relative">
+                
+                <!-- Arrow Buttons -->
+                <div class="nav-arrow arrow-prev" onclick="scrollGallery(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                
+                <div class="cinematic-gallery" id="cinematicGallery">
+                    <div class="cinematic-item">
+                        <img src="photo1.png" alt="Memory 1">
+                        <div class="item-caption">Achievement Yusuf</div>
+                    </div>
+                    <div class="cinematic-item">
+                        <img src="photo2.png" alt="Memory 2">
+                        <div class="item-caption">Picture of Yusuf</div>
+                    </div>
+                    <div class="cinematic-item">
+                        <img src="photo3.png" alt="Memory 3">
+                        <div class="item-caption">Picture of Callysta</div>
+                    </div>
+                    <div class="cinematic-item">
+                        <img src="photo4.png" alt="Memory 4">
+                        <div class="item-caption">Picture of Us</div>
+                    </div>
+        
+                <div class="nav-arrow arrow-next" onclick="scrollGallery(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+            </div>
+
+            <!-- Mobile Indicators -->
+            <div class="mobile-indicators" id="galleryDots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            
+            <div class="swipe-hint"><i class="fas fa-hand-pointer"></i> Geser untuk melihat lebih banyak</div>
+        </div>
+
+        <!-- VOICE COMMAND FEATURE -->
+        <div class="voice-section reveal">
+            <h3>Kirim Pesan Suara</h3>
+            <p style="color: #888; margin-top: 10px;">Klik mikrofon dan ucapkan sesuatu...</p>
+            <div class="mic-btn" id="micBtn" onclick="toggleVoice()">
+                <i class="fas fa-microphone"></i>
+            </div>
+            <div id="voice-output">...</div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER ACTION -->
+    <footer class="footer-action reveal">
+        <button class="minimal-btn" onclick="showWish()">Make a Wish</button>
+    </footer>
+
+    <!-- TOAST ELEMENT -->
+    <div id="toast">Semua harapanmu menjadi kenyataan.</div>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        /* =========================================
+           1. AUDIO PLAY ON SCROLL LOGIC
+           ========================================= */
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isMusicPlaying = false;
+        let hasPlayedOnce = false; // Flag biar ga diputar ulang terus saat scroll
+
+        // Set volume awal
+        bgMusic.volume = 0.5;
+
+        function playMusicOnScroll() {
+            // Hanya mainkan jika belum pernah dimainkan
+            if (!isMusicPlaying && !hasPlayedOnce) {
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    hasPlayedOnce = true; // Tandai sudah pernah main
+                    musicBtn.classList.add('playing');
+                    musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    
+                    // Hapus event listener scroll biar tidak dijalankan lagi
+                    window.removeEventListener('scroll', playMusicOnScroll);
+                }).catch(error => {
+                    console.log("Autoplay prevented or error:", error);
+                });
+            }
+        }
+
+        // Tambahkan listener untuk scroll
+        window.addEventListener('scroll', playMusicOnScroll);
+
+        /* =========================================
+           2. SCROLL PROGRESS BAR
+           ========================================= */
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        };
+
+        /* =========================================
+           3. INTERSECTION OBSERVER
+           ========================================= */
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        /* =========================================
+           4. STARFIELD BACKGROUND
+           ========================================= */
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let stars = [];
+
+        function initStars() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            stars = [];
+
+            for(let i=0; i<150; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 2,
+                    speed: Math.random() * 0.5 + 0.1
+                });
+            }
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#ffffff';
+
+            stars.forEach(star => {
+                ctx.globalAlpha = Math.random() * 0.5 + 0.3;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                star.y -= star.speed;
+
+                if (star.y < 0) {
+                    star.y = height;
+                    star.x = Math.random() * width;
+                }
+            });
+
+            requestAnimationFrame(animateStars);
+        }
+
+        window.addEventListener('resize', initStars);
+        initStars();
+        animateStars();
+
+        /* =========================================
+           5. GALLERY SCROLL LOGIC
+           ========================================= */
+        const gallery = document.getElementById('cinematicGallery');
+        const dots = document.querySelectorAll('.dot');
+        const items = document.querySelectorAll('.cinematic-item');
+
+        function scrollGallery(direction) {
+            const scrollAmount = items[0].offsetWidth + 20;
+            gallery.scrollBy({
+                left: scrollAmount * direction,
+                behavior: 'smooth'
+            });
+        }
+
+        gallery.addEventListener('scroll', () => {
+            const scrollCenter = gallery.scrollLeft + (gallery.offsetWidth / 2);
+            
+            items.forEach((item, index) => {
+                const itemCenter = item.offsetLeft + (item.offsetWidth / 2);
+                
+                if (Math.abs(scrollCenter - itemCenter) < item.offsetWidth / 2) {
+                    dots.forEach(d => d.classList.remove('active'));
+                    if(dots[index]) dots[index].classList.add('active');
+                }
+            });
+        });
+
+        /* =========================================
+           6. AUDIO CONTROL BUTTON
+           ========================================= */
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicBtn.classList.remove('playing');
+                musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+            } else {
+                bgMusic.play().then(() => {
+                    musicBtn.classList.add('playing');
+                    musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    // Update flag agar scroll listener tidak memutar lagi
+                    hasPlayedOnce = true;
+                }).catch(error => {
+                    console.log("Audio play failed", error);
+                });
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        /* =========================================
+           7. VOICE COMMAND
+           ========================================= */
+        function toggleVoice() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert("Browser kamu tidak mendukung fitur suara. Coba gunakan Chrome.");
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            
+            const btn = document.getElementById('micBtn');
+            const output = document.getElementById('voice-output');
+            
+            recognition.lang = 'id-ID';
+            recognition.interimResults = false;
+
+            recognition.onstart = () => {
+                btn.classList.add('listening');
+                output.innerText = "Mendengarkan...";
+                
+                // Pause music saat rekam
+                if(isMusicPlaying) {
+                    bgMusic.pause();
+                }
+            };
+
+            recognition.onend = () => {
+                btn.classList.remove('listening');
+                
+                // Play music kembali
+                if(isMusicPlaying) {
+                    bgMusic.play();
+                }
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                output.innerText = `Kamu bilang: "${transcript}"`;
+                
+                if(transcript.toLowerCase().includes("cinta") || transcript.toLowerCase().includes("sayang")) {
+                    output.style.color = "#ff4757";
+                } else {
+                    output.style.color = "#fff";
+                }
+            };
+
+            recognition.start();
+        }
+
+        /* =========================================
+           8. WISH & CONFETTI
+           ========================================= */
+        function showWish() {
+            const toast = document.getElementById('toast');
+            toast.innerText = "Semoga semua yang kau harapkan menjadi nyata.";
+            toast.classList.add('show');
+            
+            createConfetti();
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        function createConfetti() {
+            const colors = ['#D4AF37', '#fff', '#ff4757', '#4cd137'];
+            
+            for(let i=0; i<50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.top = '50%';
+                confetti.style.left = '50%';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                document.body.appendChild(confetti);
+
+                const destX = (Math.random() - 0.5) * window.innerWidth;
+                const destY = (Math.random() - 0.5) * window.innerHeight;
+                const rotate = Math.random() * 720;
+
+                const animation = confetti.animate([
+                    { transform: `translate(0,0) rotate(0)`, opacity: 1 },
+                    { transform: `translate(${destX}px, ${destY}px) rotate(${rotate}deg)`, opacity: 0 }
+                ], {
+                    duration: 2000 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // Parallax effect for Hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const heroImg = document.querySelector('.hero-img');
+            const yearText = document.querySelector('.year-big');
+            
+            if (heroImg && yearText) {
+                heroImg.style.transform = `translateY(${scrolled * 0.4}px)`;
+                yearText.style.transform = `translate(-50%, calc(-50% + ${scrolled * 0.8}px))`;
+            }
+        });
+
+    </script>
+</body>
+</html>
